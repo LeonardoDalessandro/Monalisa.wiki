@@ -109,3 +109,4 @@ So, hypothetically, we could have this situation:
 * .c-list__item--highlight => only skin
 * .c-list__author => layout and skin
 
+It means that **we have assigned to each element/class 1 or more style group/category**.
