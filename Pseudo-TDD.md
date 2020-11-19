@@ -101,4 +101,11 @@ In this case, we will use a simple vue.js template.
 For example, **in this case**, we will use **only these two** large styles group but, remember, **you have maximum flexibility**!!
 
 1. CATEGORY 1 => layout => height, width, position, display, margin, padding, flex, grid and all styles used for your layout.
-2: CATEGORY 2 => skin => color, background, font-size, border, line-height, cursor and all styles used for apparance effects. 
+2. CATEGORY 2 => skin => color, background, font-size, border, line-height, cursor and all styles used for apparance effects. 
+
+So, hypothetically, we could have this situation:
+
+* .c-list => layout and skin
+* .c-list__item--highlight => only skin
+* .c-list__author => layout and skin
+
