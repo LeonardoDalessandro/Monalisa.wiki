@@ -6,6 +6,11 @@ With this methodology, you organize your code in a highly scalable way and avoid
 Let me explain with a practical example...
 In this case, we will use a simple vue.js template.
 
+**!! IMPORTANT !!**
+
+_In order to fully understand this guide, it is assumed that you know how extend-array($ prefix, $ child ...) works._
+
+_For this reason, we recommend you to read this other [guide](#) before continue._
 
 ***
 
@@ -110,3 +115,85 @@ So, hypothetically, we could have this situation:
 * .c-list__author => layout and skin
 
 It means that **we have assigned to each element/class 1 or more style group/category**.
+
+
+### 2.5 Define placeholder names
+```
+<template>
+ <ul class="c-list">
+  <li class="c-list__item--highlight">
+    <h2 class="o-title">...</h2>
+    <p class="c-list__author">...</p>
+  </li>
+ </ul>
+</template>
+
+<style>
+.c-list{
+  @include extend-array(”list-” , ”layout” , “skin”)
+
+  .c-list__item--highlight{
+    @include extend-array(”list-item-” , “skin”)
+
+    .c-list__author{
+      @include extend-array( ”list-author” , ”layout” , “skin”)
+    }
+  }
+}
+</style>
+```
+
+
+***
+
+
+# STEP 3: write your styles
+
+```
+<template>
+ <ul class="c-list">
+  <li class="c-list__item--highlight">
+    <h2 class="o-title">...</h2>
+    <p class="c-list__author">...</p>
+  </li>
+ </ul>
+</template>
+
+<style>
+/* LIST BLOCK STYLES */
+%list-layout{
+  width: 200px;
+}
+%list-skin{
+  color: #fff;
+}
+
+/* LIST ITEM ELEMENT STYLES */
+%list-item-skin{
+  cursor: pointer;
+}
+
+/* LIST AUTHOR ELEMENT STYLES */
+%list-author-layout{
+  padding: 20px;
+}
+%list-author-skin{
+  font-size: 14px;
+}
+
+/* RENDER */
+.c-list{
+  @include extend-array(”list-” , ”layout” , “skin”)
+
+  .c-list__item--highlight{
+    @include extend-array(”list-item-” , “skin”)
+
+    .c-list__author{
+      @include extend-array( ”list-author” , ”layout” , “skin”)
+    }
+  }
+}
+</style>
+```
+
+
